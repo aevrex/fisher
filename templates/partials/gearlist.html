@@ -1,0 +1,34 @@
+<form hx-post="/add-gear" hx-target="#table" hx-swap="innerHTML" class="bg-teal-50 p-6 rounded-lg mb-6 border border-teal-200">
+    <h3 class="text-lg font-semibold mb-4 text-teal-900">Add New Gear</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" name="model" placeholder="Model" required class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500">
+        <input type="text" name="type" placeholder="Type" required class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500">
+    </div>
+    <button type="submit" class="mt-4 bg-teal-600 text-white px-6 py-2 rounded-lg hover:bg-teal-700 transition-colors font-semibold">Add Gear</button>
+</form>
+
+<form hx-post="/delete-gear" hx-target="#table" hx-swap="innerHTML" class="bg-red-50 p-6 rounded-lg mb-6 border border-red-200">
+    <h3 class="text-lg font-semibold mb-4 text-red-900">Delete Gear</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="int" name="id" placeholder="Gear ID" required class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500">
+    </div>
+    <button type="submit" class="mt-4 bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors font-semibold">Delete Gear</button>
+</form>
+<table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+        <tr>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Model</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+        </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+        {{range .}}
+        <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap">{{.ID}}</td>
+            <td class="px-6 py-4 whitespace-nowrap">{{.Model}}</td>
+            <td class="px-6 py-4 whitespace-nowrap">{{.Type}}</td>
+        </tr>
+        {{end}}
+    </tbody>
+</table>

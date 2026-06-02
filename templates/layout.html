@@ -10,12 +10,12 @@
         <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js" crossorigin="anonymous"></script>
 		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 	</head>
-	<body>
-		<header class="bg-blue-800 text-white p-4 flex items-center justify-between">
-			<h1 class="text-3xl">Fisher</h1>
-			<button hx-get="/weather" hx-target="#content" class="bg-blue-500 text-white px-4 py-2 rounded">Weather</button>
+	<body class="bg-gradient-to-br from-slate-50 to-blue-50">
+		<header class="bg-gradient-to-r from-teal-700 to-teal-600 text-white p-6 shadow-lg">
+			<h1 class="text-4xl font-bold">Fisher</h1>
+			<p class="text-teal-100 text-sm mt-1">Your Fishing Companion</p>
 		</header>
-		<main id="content">
+		<main id="content" class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
 			{{ template "home.html" . }}
 		</main>
 	</body>

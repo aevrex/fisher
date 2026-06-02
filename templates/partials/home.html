@@ -1,10 +1,27 @@
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
-    <div class="bg-gray-100 p-4 rounded col-span-1">
-        <h2 class="text-xl mb-2">Welcome to Fisher</h2>
-        <p>This is a simple Go application using HTMX and Tailwind CSS.</p>
-        <button hx-get="/hello" hx-target="#message" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded">Get Message</button>
-    </div>
-    <div id="message" class="bg-gray-100 p-4 rounded col-span-2">
-        <!-- Message will be loaded here -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 max-w-7xl mx-auto">
+    <nav class="bg-gradient-to-b from-teal-700 to-teal-800 text-white p-6 rounded-lg col-span-1 h-fit shadow-lg">
+        <h2 class="text-2xl font-bold mb-8 pb-4 border-b border-teal-600">
+            Navigation
+        </h2>
+        <ul class="space-y-3">
+            <li>
+                <button hx-get="/catchlog" hx-target="#table" class="w-full text-left px-4 py-3 rounded-lg hover:bg-teal-600 transition-all duration-200 font-semibold flex items-center gap-2 hover:translate-x-1">
+                    <span>🎣</span> Catches
+                </button>
+            </li>
+            <li>
+                <button hx-get="/gearlist" hx-target="#table" class="w-full text-left px-4 py-3 rounded-lg hover:bg-teal-600 transition-all duration-200 font-semibold flex items-center gap-2 hover:translate-x-1">
+                    <span>⚙️</span> Gear List
+                </button>
+            </li>
+            <li>
+                <button hx-get="/weather" hx-target="#table" class="w-full text-left px-4 py-3 rounded-lg hover:bg-teal-600 transition-all duration-200 font-semibold flex items-center gap-2 hover:translate-x-1">
+                    <span>🌤️</span> Weather
+                </button>
+            </li>
+        </ul>
+    </nav>
+    <div id="table" hx-get="/catchlog" hx-target="#table" hx-trigger="load" class="bg-white p-8 rounded-lg col-span-3 shadow-lg border-t-4 border-teal-600">
+        <p class="text-gray-500">Loading...</p>
     </div>
 </div>
